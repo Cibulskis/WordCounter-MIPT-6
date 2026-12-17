@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.counterv202610191030.TextAnalyzerTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-12-17T13:11:53.474Z" hostname="localhost" time="0.016">
+  <properties/>
+  <testcase name="words_hyphenatedTokenIsOneWord" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="numbers_singleDigit" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="words_symbolsAndEmojiAreNotWords" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.004"/>
+  <testcase name="edge_whitespaceOnlyKeepsCharacterCount" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="sentences_blankFragmentBetweenTerminatorsIsSkipped" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="characters_includeSpacesLettersAndMarks" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="sentences_questionAndExclamationAreTerminators" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="edge_newlinesAreWhitespaceBetweenWords" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="singleLine_keepsTheSameCharacterCount" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="words_twoPlainWords" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="sentences_repeatedMarksCountAsOneBoundary" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="words_extraWhitespaceDoesNotCreateWords" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="characters_officialExamplesExcludeSurroundingQuotes" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="officialExample_rugsejo" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="sentences_textWithoutTerminatorIsOneSentence" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="sentences_punctuationOnlyIsZero" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="officialExample_labasRytas" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="words_numberTokenIsNotAWord" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="letters_emptyTokenAndSupplementaryCharacters" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="words_punctuationStaysWithTheWord" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="edge_yearAndAge" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="characters_spacesAreCounted" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="singleLine_emptyTextStaysEmpty" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="words_lithuanianLettersCountAsLetters" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="characters_emojiIsOneSymbol" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="edge_decimalPointSplitsSentencesAndNumbers" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="numbers_digitSequenceIsOneNumber" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="numbers_noneInPlainText" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.001"/>
+  <testcase name="numbers_digitsInsideWordStillCount" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="edge_nullAndEmpty" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <testcase name="sentences_periodSplitsIntoTwoSentences" classname="com.example.counterv202610191030.TextAnalyzerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

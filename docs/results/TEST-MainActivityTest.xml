@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.counterv202610191030.MainActivityTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-17T13:11:39.765Z" hostname="localhost" time="13.687">
+  <properties/>
+  <testcase name="calculate_secondEntryUpdatesMetricsAndKeepsBothRows" classname="com.example.counterv202610191030.MainActivityTest" time="9.588"/>
+  <testcase name="recreate_restoresHistoryMetricsAndSampleIndex" classname="com.example.counterv202610191030.MainActivityTest" time="0.715"/>
+  <testcase name="calculate_showsMetricsAppendsHistoryAndScrolls" classname="com.example.counterv202610191030.MainActivityTest" time="0.255"/>
+  <testcase name="typing_clearsErrorOnlyWhenTextIsNotBlank" classname="com.example.counterv202610191030.MainActivityTest" time="0.296"/>
+  <testcase name="calculate_rejectsEmptyAndWhitespaceWithoutHistory" classname="com.example.counterv202610191030.MainActivityTest" time="0.227"/>
+  <testcase name="generate_emptySampleListLeavesTheFieldUntouched" classname="com.example.counterv202610191030.MainActivityTest" time="0.232"/>
+  <testcase name="restore_missingHistoryKeepsEmptyListAndDefaultMetrics" classname="com.example.counterv202610191030.MainActivityTest" time="0.281"/>
+  <testcase name="launch_showsPlaceholdersAndEmptyHistory" classname="com.example.counterv202610191030.MainActivityTest" time="0.145"/>
+  <testcase name="calculate_multilineInputKeepsCharacterCountInHistory" classname="com.example.counterv202610191030.MainActivityTest" time="0.163"/>
+  <testcase name="calculate_nullEditableIsRejectedAsEmpty" classname="com.example.counterv202610191030.MainActivityTest" time="0.445"/>
+  <testcase name="generate_cyclesEverySampleThenWrapsAndClearsError" classname="com.example.counterv202610191030.MainActivityTest" time="0.188"/>
+  <testcase name="restore_emptySavedHistoryDoesNotCreateRows" classname="com.example.counterv202610191030.MainActivityTest" time="0.196"/>
+  <testcase name="generate_resetsIndexWhenItIsOutsideTheSampleList" classname="com.example.counterv202610191030.MainActivityTest" time="0.195"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

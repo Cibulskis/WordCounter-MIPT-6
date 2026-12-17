@@ -2,6 +2,8 @@
 .gradle
 /local.properties
 /.idea/
+.idea/
+.cursor/
 .DS_Store
 /build
 build/
@@ -11,3 +13,4 @@ build/
 local.properties
 *.apk
 *.aab
+agent-transcripts/

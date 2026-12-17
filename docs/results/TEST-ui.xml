@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="7" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-17T13:28:37" hostname="localhost">
+  <testsuite name="com.example.counterv202610191030.ExampleInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="0.001" timestamp="2026-12-17T13:28:37" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="useAppContext" classname="com.example.counterv202610191030.ExampleInstrumentedTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.example.counterv202610191030.WordCounterUiTest" tests="6" failures="0" errors="0" skipped="0" time="19.966" timestamp="2026-12-17T13:28:37" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="scenario2_emptyInput_isRejected" classname="com.example.counterv202610191030.WordCounterUiTest" time="4.684" />
+    <testcase name="scenario4_repeatedCalculation_buildsHistoryInOrder" classname="com.example.counterv202610191030.WordCounterUiTest" time="3.612" />
+    <testcase name="scenario1_labasRytas_showsFourMetrics" classname="com.example.counterv202610191030.WordCounterUiTest" time="2.001" />
+    <testcase name="scenario3_generateSample_cyclesSentencesAndDoesNotCalculateAlone" classname="com.example.counterv202610191030.WordCounterUiTest" time="3.331" />
+    <testcase name="scenario5_rotation_keepsResultsAndHistory" classname="com.example.counterv202610191030.WordCounterUiTest" time="2.948" />
+    <testcase name="scenario6_scroll_reachesBottomHistoryAndControlsStayUsable" classname="com.example.counterv202610191030.WordCounterUiTest" time="3.390" />
+  </testsuite>
+</testsuites>

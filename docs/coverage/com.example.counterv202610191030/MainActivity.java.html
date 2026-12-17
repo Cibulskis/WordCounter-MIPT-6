@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.counterv202610191030</a> &gt; <span class="el_source">MainActivity.java</span></div><h1>MainActivity.java</h1><pre class="source lang-java linenums">package com.example.counterv202610191030;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.ArrayList;
+
+<span class="fc" id="L19">public class MainActivity extends AppCompatActivity {</span>
+
+    private static final String STATE_HISTORY = &quot;history&quot;;
+    private static final String STATE_SAMPLE_INDEX = &quot;sampleIndex&quot;;
+    private static final String STATE_SENTENCES = &quot;sentences&quot;;
+    private static final String STATE_WORDS = &quot;words&quot;;
+    private static final String STATE_CHARACTERS = &quot;characters&quot;;
+    private static final String STATE_NUMBERS = &quot;numbers&quot;;
+
+    private TextInputLayout inputLayout;
+    private TextInputEditText etInputText;
+    private TextView tvSentences;
+    private TextView tvWords;
+    private TextView tvCharacters;
+    private TextView tvNumbers;
+    private TextView tvHistoryEmpty;
+    private LinearLayout historyContainer;
+    private ScrollView contentScroll;
+
+<span class="fc" id="L38">    private final TextAnalyzer textAnalyzer = new TextAnalyzer();</span>
+<span class="fc" id="L39">    private final ArrayList&lt;String&gt; history = new ArrayList&lt;&gt;();</span>
+    private int sampleIndex;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L44">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L45">        setContentView(R.layout.activity_main);</span>
+
+<span class="fc" id="L47">        inputLayout = findViewById(R.id.inputLayout);</span>
+<span class="fc" id="L48">        etInputText = findViewById(R.id.etInputText);</span>
+<span class="fc" id="L49">        tvSentences = findViewById(R.id.tvSentences);</span>
+<span class="fc" id="L50">        tvWords = findViewById(R.id.tvWords);</span>
+<span class="fc" id="L51">        tvCharacters = findViewById(R.id.tvCharacters);</span>
+<span class="fc" id="L52">        tvNumbers = findViewById(R.id.tvNumbers);</span>
+<span class="fc" id="L53">        tvHistoryEmpty = findViewById(R.id.tvHistoryEmpty);</span>
+<span class="fc" id="L54">        historyContainer = findViewById(R.id.historyContainer);</span>
+<span class="fc" id="L55">        contentScroll = findViewById(R.id.contentScroll);</span>
+<span class="fc" id="L56">        Button btnCalculate = findViewById(R.id.btnCalculate);</span>
+<span class="fc" id="L57">        Button btnGenerate = findViewById(R.id.btnGenerate);</span>
+
+<span class="fc" id="L59">        etInputText.addTextChangedListener(new TextWatcher() {</span>
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+<span class="fc" id="L62">            }</span>
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+<span class="fc bfc" id="L66" title="All 4 branches covered.">                if (s != null &amp;&amp; !s.toString().trim().isEmpty()) {</span>
+<span class="fc" id="L67">                    inputLayout.setError(null);</span>
+                }
+<span class="fc" id="L69">            }</span>
+
+            @Override
+            public void afterTextChanged(Editable s) {
+<span class="fc" id="L73">            }</span>
+        });
+
+<span class="fc" id="L76">        btnCalculate.setOnClickListener(v -&gt; onCalculateClicked());</span>
+<span class="fc" id="L77">        btnGenerate.setOnClickListener(v -&gt; onGenerateClicked());</span>
+
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (savedInstanceState != null) {</span>
+<span class="fc" id="L80">            restoreState(savedInstanceState);</span>
+        }
+<span class="fc" id="L82">        showHistoryEmptyState();</span>
+<span class="fc" id="L83">    }</span>
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+<span class="fc" id="L87">        super.onSaveInstanceState(outState);</span>
+<span class="fc" id="L88">        outState.putStringArrayList(STATE_HISTORY, new ArrayList&lt;&gt;(history));</span>
+<span class="fc" id="L89">        outState.putInt(STATE_SAMPLE_INDEX, sampleIndex);</span>
+<span class="fc" id="L90">        outState.putString(STATE_SENTENCES, tvSentences.getText().toString());</span>
+<span class="fc" id="L91">        outState.putString(STATE_WORDS, tvWords.getText().toString());</span>
+<span class="fc" id="L92">        outState.putString(STATE_CHARACTERS, tvCharacters.getText().toString());</span>
+<span class="fc" id="L93">        outState.putString(STATE_NUMBERS, tvNumbers.getText().toString());</span>
+<span class="fc" id="L94">    }</span>
+
+    private void onCalculateClicked() {
+<span class="fc" id="L97">        String input = textOf(etInputText);</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (input.trim().isEmpty()) {</span>
+<span class="fc" id="L99">            inputLayout.setError(getString(R.string.error_empty_input));</span>
+<span class="fc" id="L100">            return;</span>
+        }
+
+<span class="fc" id="L103">        inputLayout.setError(null);</span>
+<span class="fc" id="L104">        TextAnalyzer.Result result = textAnalyzer.analyze(input);</span>
+<span class="fc" id="L105">        showResult(result);</span>
+<span class="fc" id="L106">        appendHistory(getString(</span>
+                R.string.history_line,
+<span class="fc" id="L108">                textAnalyzer.toSingleLine(input),</span>
+<span class="fc" id="L109">                result.sentences,</span>
+<span class="fc" id="L110">                result.words,</span>
+<span class="fc" id="L111">                result.characters,</span>
+<span class="fc" id="L112">                result.numbers</span>
+        ));
+<span class="fc" id="L114">    }</span>
+
+    private void onGenerateClicked() {
+<span class="fc" id="L117">        String[] samples = getResources().getStringArray(R.array.sample_sentences);</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        if (samples.length == 0) {</span>
+<span class="fc" id="L119">            return;</span>
+        }
+<span class="fc bfc" id="L121" title="All 4 branches covered.">        if (sampleIndex &lt; 0 || sampleIndex &gt;= samples.length) {</span>
+<span class="fc" id="L122">            sampleIndex = 0;</span>
+        }
+<span class="fc" id="L124">        etInputText.setText(samples[sampleIndex]);</span>
+<span class="fc" id="L125">        etInputText.setSelection(etInputText.getText().length());</span>
+<span class="fc" id="L126">        sampleIndex = (sampleIndex + 1) % samples.length;</span>
+<span class="fc" id="L127">        inputLayout.setError(null);</span>
+<span class="fc" id="L128">    }</span>
+
+    private void showResult(TextAnalyzer.Result result) {
+<span class="fc" id="L131">        tvSentences.setText(String.valueOf(result.sentences));</span>
+<span class="fc" id="L132">        tvWords.setText(String.valueOf(result.words));</span>
+<span class="fc" id="L133">        tvCharacters.setText(String.valueOf(result.characters));</span>
+<span class="fc" id="L134">        tvNumbers.setText(String.valueOf(result.numbers));</span>
+<span class="fc" id="L135">    }</span>
+
+    private void appendHistory(String line) {
+<span class="fc" id="L138">        history.add(line);</span>
+<span class="fc" id="L139">        historyContainer.addView(createHistoryRow(line));</span>
+<span class="fc" id="L140">        showHistoryEmptyState();</span>
+<span class="fc" id="L141">        contentScroll.post(() -&gt; contentScroll.fullScroll(View.FOCUS_DOWN));</span>
+<span class="fc" id="L142">    }</span>
+
+    private void restoreState(Bundle savedInstanceState) {
+<span class="fc" id="L145">        ArrayList&lt;String&gt; savedHistory = savedInstanceState.getStringArrayList(STATE_HISTORY);</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">        if (savedHistory != null) {</span>
+<span class="fc" id="L147">            history.addAll(savedHistory);</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">            for (String line : history) {</span>
+<span class="fc" id="L149">                historyContainer.addView(createHistoryRow(line));</span>
+<span class="fc" id="L150">            }</span>
+        }
+<span class="fc" id="L152">        sampleIndex = savedInstanceState.getInt(STATE_SAMPLE_INDEX, 0);</span>
+<span class="fc" id="L153">        String placeholder = getString(R.string.result_placeholder);</span>
+<span class="fc" id="L154">        tvSentences.setText(savedInstanceState.getString(STATE_SENTENCES, placeholder));</span>
+<span class="fc" id="L155">        tvWords.setText(savedInstanceState.getString(STATE_WORDS, placeholder));</span>
+<span class="fc" id="L156">        tvCharacters.setText(savedInstanceState.getString(STATE_CHARACTERS, placeholder));</span>
+<span class="fc" id="L157">        tvNumbers.setText(savedInstanceState.getString(STATE_NUMBERS, placeholder));</span>
+<span class="fc" id="L158">    }</span>
+
+    private TextView createHistoryRow(String line) {
+<span class="fc" id="L161">        TextView row = (TextView) getLayoutInflater().inflate(</span>
+                R.layout.item_history,
+                historyContainer,
+                false
+        );
+<span class="fc" id="L166">        row.setText(line);</span>
+<span class="fc" id="L167">        return row;</span>
+    }
+
+    private void showHistoryEmptyState() {
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        tvHistoryEmpty.setVisibility(history.isEmpty() ? View.VISIBLE : View.GONE);</span>
+<span class="fc" id="L172">    }</span>
+
+    private String textOf(TextInputEditText editText) {
+<span class="fc bfc" id="L175" title="All 2 branches covered.">        return editText.getText() == null ? &quot;&quot; : editText.getText().toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span>Generated by the Android Gradle plugin 9.4.1</div></body></html>

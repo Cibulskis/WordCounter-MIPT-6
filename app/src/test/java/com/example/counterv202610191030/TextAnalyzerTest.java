@@ -35,6 +35,13 @@ public class TextAnalyzerTest {
     }
 
     @Test
+    public void sentences_blankFragmentBetweenTerminatorsIsSkipped() {
+        assertEquals(1, analyzer.countSentences(".Labas"));
+        assertEquals(2, analyzer.countSentences("A. .B"));
+        assertEquals(0, analyzer.countSentences(" . "));
+    }
+
+    @Test
     public void words_twoPlainWords() {
         assertEquals(2, analyzer.countWords("Labas rytas"));
     }
@@ -158,6 +165,31 @@ public class TextAnalyzerTest {
     @Test
     public void edge_newlinesAreWhitespaceBetweenWords() {
         assertMetrics("Labas\nrytas", 1, 2, 11, 0);
+    }
+
+    @Test
+    public void singleLine_emptyTextStaysEmpty() {
+        assertEquals("", analyzer.toSingleLine(""));
+        assertEquals(" ", analyzer.toSingleLine("\n"));
+        assertEquals(" ", analyzer.toSingleLine("\r"));
+    }
+
+    @Test
+    public void words_symbolsAndEmojiAreNotWords() {
+        assertEquals(0, analyzer.countWords("!!!"));
+        assertEquals(0, analyzer.countWords("😀"));
+        assertEquals(1, analyzer.countWords("1😀a"));
+        assertEquals(2, analyzer.countNumbers("12😀3"));
+    }
+
+    @Test
+    public void letters_emptyTokenAndSupplementaryCharacters() throws Exception {
+        java.lang.reflect.Method containsLetter = TextAnalyzer.class.getDeclaredMethod("containsLetter", String.class);
+        containsLetter.setAccessible(true);
+        assertEquals(false, containsLetter.invoke(analyzer, ""));
+        assertEquals(false, containsLetter.invoke(analyzer, "😀"));
+        assertEquals(true, containsLetter.invoke(analyzer, "ą"));
+        assertEquals(true, containsLetter.invoke(analyzer, "1a"));
     }
 
     private void assertMetrics(String text, int sentences, int words, int characters, int numbers) {
